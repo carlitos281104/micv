@@ -1,0 +1,63 @@
+/* CGGA / 2031 — RESPONSIVE.CSS: Adaptaciones móviles y ajustes detallados para cada punto de ruptura (breakpoints) */
+
+/* Ajustes de tipografía, botones y reducción de elementos pesados en pantallas extra pequeñas (≤ 480px) */
+@media (max-width: 480px) {
+  .hero-title { font-size: 2.5rem !important; }
+  .section-title { font-size: 1.65rem; }
+  .premium-card { border-radius: 16px; }
+  .btn-neon, .btn-ghost, .btn-outline {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.85rem;
+  }
+  .floating-tag-1, .floating-tag-2 { display: none; }
+  .glow-orb-1, .glow-orb-2, .glow-orb-3 {
+    width: 280px !important;
+    height: 280px !important;
+  }
+}
+
+/* Modificaciones de espaciado, fuentes y compactación de la línea de tiempo en dispositivos móviles (≤ 640px) */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  section { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .holo-card { max-width: 280px; }
+  .hud { padding: 3px 7px; font-size: 9px; }
+  .timeline { padding-left: 28px; }
+  .timeline-dot { left: -28px; width: 14px; height: 14px; }
+}
+
+/* Escalado adaptativo y fluido para textos principales y números estadísticos en tabletas (641px - 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero-title { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+  .stat-number { font-size: 2.25rem; }
+}
+
+/* Activación de micro-interacciones y desplazamientos verticales al pasar el cursor en pantallas de escritorio (≥ 1280px) */
+@media (min-width: 1280px) {
+  .premium-card:hover { transform: translateY(-2px); }
+}
+
+/* Maximización del tamaño tipográfico del título de bienvenida para monitores de gran escala (≥ 1536px) */
+@media (min-width: 1536px) {
+  .hero-title { font-size: 5rem; }
+}
+
+/* Compensación de márgenes y alturas mínimas para teléfonos inteligentes en orientación horizontal (landscape) */
+@media (max-height: 600px) and (orientation: landscape) {
+  #hero { min-height: 100vh; padding-top: 6rem; padding-bottom: 3rem; }
+  .hero-title { font-size: 2.5rem; }
+}
+
+/* Ocultación de capas dinámicas, forzado de contraste en blanco y negro y optimización de tarjetas para la impresión física */
+@media print {
+  #navbar, #preloader, #pdfModal, .cursor-dot, .cursor-ring,
+  #particles-bg, .glow-orb, #neuralCanvas { display: none !important; }
+  body { background: #fff; color: #000; }
+  .premium-card, .stack-card, .cert-card, .stat-card, .edu-card, .social-card {
+    background: #fff;
+    border: 1px solid #ccc;
+    color: #000;
+    page-break-inside: avoid;
+  }
+  .gradient-text { color: #6d28d9 !important; -webkit-text-fill-color: #6d28d9 !important; }
+}

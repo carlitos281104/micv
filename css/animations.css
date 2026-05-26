@@ -1,0 +1,116 @@
+/* CGGA / 2031 — ANIMATIONS.CSS: Definición de keyframes, interpolaciones, comportamiento de partículas y efectos visuales */
+
+/* Animación tridimensional de escala y desplazamiento aleatorio para los orbes de fondo */
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(40px, -30px) scale(1.05); }
+  66%      { transform: translate(-30px, 25px) scale(0.95); }
+}
+
+/* Animaciones de balanceo vertical sutil e inclinación alternada para tarjetas y etiquetas dinámicas */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-14px); }
+}
+@keyframes floatTag {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50%      { transform: translateY(-10px) rotate(2deg); }
+}
+
+/* Configuración de interacción y máscara con degradado radial difuminado sobre el lienzo neuronal */
+#neuralCanvas {
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+}
+
+/* Suavizado global de las curvas Bézier de la librería externa AOS para las transiciones al hacer scroll */
+[data-aos] {
+  transition-timing-function: cubic-bezier(.2,.9,.2,1) !important;
+}
+
+/* Efectos de desplazamiento vertical y aparición progresiva al activarse el estado visible en pantalla */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(.2,.9,.2,1), transform 0.8s cubic-bezier(.2,.9,.2,1);
+}
+.reveal-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animación cíclica de brillo lineal para emular estados de carga o reflejos metálicos */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Animación de rotación continua sobre su propio eje para fondos con degradado cónico */
+@keyframes rotateConic {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Micro-efecto de distorsión cromática intermitente mediante sombras de texto al pasar el cursor */
+.glitch:hover {
+  animation: glitch 0.4s linear;
+}
+@keyframes glitch {
+  0%   { text-shadow: 2px 0 var(--cyber-cyan), -2px 0 var(--neon-fuchsia); }
+  20%  { text-shadow: -2px 0 var(--cyber-cyan), 2px 0 var(--neon-fuchsia); }
+  40%  { text-shadow: 2px 2px var(--cyber-cyan), -2px -2px var(--neon-fuchsia); }
+  60%  { text-shadow: -2px 2px var(--cyber-cyan), 2px -2px var(--neon-fuchsia); }
+  80%  { text-shadow: 2px 0 var(--cyber-cyan), -2px 0 var(--neon-fuchsia); }
+  100% { text-shadow: none; }
+}
+
+/* Estilos dinámicos y animación expansiva de ondas circulares tras un evento de clic en botones */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(4); opacity: 0; }
+}
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  pointer-events: none;
+  animation: ripple 0.7s ease-out;
+}
+
+/* Inyección de una barra indicadora inferior con gradiente para señalar visualmente el enlace de navegación activo */
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 2px;
+  background: var(--grad-primary);
+  border-radius: 2px;
+}
+
+/* Micro-escalado y suavizado elástico para el bloque numérico de estadísticas en su estado de interacción */
+.stat-number {
+  transition: transform 0.3s ease;
+}
+.stat-card:hover .stat-number {
+  transform: scale(1.05);
+}
+
+/* Adaptación del radio de curvatura del destello translúcido heredado en las tarjetas interactivas */
+.js-tilt-glare {
+  border-radius: inherit;
+}
+
+/* Restricción drástica y anulación total de transiciones y movimientos para usuarios con accesibilidad de movimiento reducido activa */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .holo-card, .glow-orb { animation: none; }
+}
